@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete student | Student Records{% endblock %}
+
+{% block content %}
+<section class="delete-page">
+    <a class="back-link" href="{% url 'student_list' %}"><span aria-hidden="true">←</span> Back to directory</a>
+    <div class="delete-card">
+        <span class="delete-icon" aria-hidden="true">!</span>
+        <p class="eyebrow">CONFIRM ACTION</p>
+        <h1>Delete this student?</h1>
+        <p class="delete-description">
+            You’re about to remove <strong>{{ student.student_name }}</strong>
+            <span class="roll-number">{{ student.roll_number }}</span> from your records.
+            This action cannot be undone.
+        </p>
+        <div class="delete-student-summary">
+            <span class="student-avatar" aria-hidden="true">{{ student.student_name|first|upper }}</span>
+            <span class="student-name">
+                <strong>{{ student.student_name }}</strong>
+                <small>{{ student.email }}</small>
+            </span>
+        </div>
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+            <a class="button-secondary" href="{% url 'student_list' %}">Keep student</a>
+            <button class="button-danger" type="submit">Delete student</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

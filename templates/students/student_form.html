@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | Student Records{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <a class="back-link" href="{% url 'student_list' %}"><span aria-hidden="true">←</span> Back to directory</a>
+    <div class="form-card">
+        <div class="form-card-heading">
+            <span class="form-heading-icon" aria-hidden="true">{% if student %}✎{% else %}+{% endif %}</span>
+            <div>
+                <p class="eyebrow">STUDENT DETAILS</p>
+                <h1>{{ page_title }}</h1>
+                <p>Enter the student information below. All fields are required.</p>
+            </div>
+        </div>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-error-summary" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="row g-3">
+                {% for field in form %}
+                    <div class="col-md-6">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                        {% for error in field.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button class="button-primary" type="submit">{{ submit_label }}</button>
+                <a class="button-secondary" href="{% url 'student_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
