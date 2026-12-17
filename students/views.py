@@ -33,7 +33,7 @@ def add_student(request):
     else:
         form = StudentForm()
 
-    return render(request, 'students/student_form.html', {
+    return render(request, 'students/add_student.html', {
         'form': form,
         'page_title': 'Add student',
         'submit_label': 'Add student',
@@ -52,7 +52,7 @@ def edit_student(request, student_id):
     else:
         form = StudentForm(instance=student)
 
-    return render(request, 'students/student_form.html', {
+    return render(request, 'students/edit_student.html', {
         'form': form,
         'page_title': 'Edit student',
         'submit_label': 'Save changes',

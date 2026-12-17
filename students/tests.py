@@ -51,6 +51,15 @@ class StudentViewsTests(TestCase):
         self.assertRedirects(response, reverse('student_list'))
         self.assertTrue(Student.objects.filter(roll_number='STU-003').exists())
 
+    def test_add_and_edit_render_their_named_templates(self):
+        response = self.client.get(reverse('add_student'))
+        self.assertTemplateUsed(response, 'students/add_student.html')
+
+        response = self.client.get(
+            reverse('edit_student', args=[self.alice.pk])
+        )
+        self.assertTemplateUsed(response, 'students/edit_student.html')
+
     def test_add_student_rejects_marks_outside_allowed_range(self):
         response = self.client.post(reverse('add_student'), {
             'roll_number': 'STU-003',
